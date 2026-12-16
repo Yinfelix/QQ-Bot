@@ -67,7 +67,7 @@ class GenImage(Plugins):
                 resp = await ai.generate_image(
                     profile_name="image_gen",
                     messages=prompt,
-                    system_prompt="在没有参考图地生成特定形象的角色图片前，你应进行网络搜索来确认形象",
+                    system_prompt="在没有参考图地生成特定形象的角色图片前，你应进行网络搜索来确认形象。回复文字尽量不超过30字。",
                 )
         except APIError as e:
             Log.error(f"插件：{self.name}在群{event.group_id}生成图片失败: {e}")
